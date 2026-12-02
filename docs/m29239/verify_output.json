@@ -1,0 +1,83 @@
+{
+  "mission_audited": 22924,
+  "audit_mission": 29239,
+  "checks": {
+    "C1_run_artifacts": {
+      "files": {
+        "docs/m22924/product_evidence_kcs_ex1.json": {
+          "exists": true,
+          "sha256": "14d9d5266d0bc8621b41838574b3569a9d5d7298637c94e34c783fd8404e6a40"
+        },
+        "docs/m22924/product_evidence_fixture.json": {
+          "exists": true,
+          "sha256": "e85cb2cc1a8e85cc5b7ff9dfb479da74885af1a395652b7e38e554cfdbd2e4eb"
+        },
+        "docs/m22924/product_metrics.json": {
+          "exists": true,
+          "sha256": "a4084e1fa8960c143b4a9e8392675edec10a5641fbb8a408f928b11a0f73998f"
+        },
+        "docs/m22924/product_evidence_tables.md": {
+          "exists": true,
+          "sha256": "5f9de247a0555262723bb47028dfb76712e332ad71c762fa473485f3140994f8"
+        },
+        "docs/m22924/figures/fig1_identification_confidence.png": {
+          "exists": true,
+          "sha256": "3588d9c8b539eed341c62c78d835d18e2136bb8bd1d19e3b9605d887c1533c49"
+        },
+        "docs/m22924/figures/fig2_latency_and_injections.png": {
+          "exists": true,
+          "sha256": "e9f3f98491371c1ac409ab89b2b77595109f5b120b897a88586e8b99d027179c"
+        }
+      },
+      "digest_match": true,
+      "verdicts": {
+        "fixture": "passed",
+        "kcs_envelope": "passed",
+        "kcs_table": "passed"
+      },
+      "kcs_identified": [
+        12,
+        17
+      ],
+      "kcs_unknown": [
+        [],
+        []
+      ],
+      "kcs_sha256": [
+        "c6b14731a80de108253ed50f89d644068fb188276fe8f09351bfb6f060d8bfcd",
+        "9126738f02fb1fd69f07921173f59f71476e54eaaafc1c9f73a3204bdbb6ab56"
+      ]
+    },
+    "C2_repro_cmd": {
+      "cmd": "python3 scripts/pv_demo.py",
+      "exit_code": 0,
+      "stdout_tail": [
+        "  injections detected: 4/5",
+        "  wall median 0.003s over 3 run(s); digest d8bc706997f308e1",
+        "  artifacts: /root/tp-agent/work/m29239/artifacts/pv-demo/20261202T152505Z",
+        "[pv-demo] wall=0.019s"
+      ],
+      "digest_rerun": "d8bc706997f308e1",
+      "digest_matches_committed": true
+    },
+    "C3_tests": {
+      "pv_product_tests_passed": 5,
+      "pv_product_exit": 0,
+      "test_functions": 5
+    },
+    "C4_benchmark_judge": {
+      "prod_pv_rows": [],
+      "table_total_rows": 190,
+      "benchmark_judge": "no registered ref/tolerance row -> L4 不可判（基准裁判无判据行）"
+    },
+    "C5_integration": {
+      "profile_registry": [
+        "general",
+        "tabular"
+      ],
+      "physics_csv_callers_outside_repo_drivers": [],
+      "api_reachable": false,
+      "note": "physics CSV 路径未注册进 profile 注册表 → POST /api/v1/artifacts/{id}/quality-checks 不可达；调用方仅仓内 driver + tests（与 verdict 908 注记同态）→ L3 不成立"
+    }
+  }
+}
