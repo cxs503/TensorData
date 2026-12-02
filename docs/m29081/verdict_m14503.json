@@ -1,0 +1,29 @@
+{
+  "impl_files": ["TensorData/audit_report.md"],
+  "entry": "none (audit mission deliverable, not a service entry point)",
+  "run_artifacts": "MISSING: artifacts/audit_runtime_m14503.py/.json, audit_engine_probe_m14503.py/.json, repro_upload_race.py, audit_race_m14503.json, audit_sdk_live_m14503.py/.json, make_figures_m14503.py, fig1-5 png, verdicts_m14503.json - all 19 files filtered out of repo by gate (commit e697450 note) and m14503 worktree recycled; find /root/tp-agent -name '*m14503*' = 0 hits on 2026-12-02",
+  "tests": [
+    "TensorData/tests/test_quality_engine.py",
+    "TensorData/tests/test_quality_reliability.py",
+    "TensorData/tests/test_agent_provenance_schema.py",
+    "TensorData/tests/test_api.py",
+    "TensorData/tests/test_client.py",
+    "TensorData/tests/test_migrations.py"
+  ],
+  "tests_note": "in-repo suite re-run by board-audit 2026-12-02: 101 passed (was 29 at audit baseline fe09270; suite grew via later missions)",
+  "integration_callers": [
+    "tensor_maturity_verdicts ids 60-70 (verdict_by=audit2-ab, mission_id=14503, 11 rows with file:line evidence)",
+    "platform report id=13560 (6-section markdown, 5 figures)"
+  ],
+  "benchmark": "tensor_benchmark_cases WHERE anchor_slug='AUDIT-ASSET-12REPO' = 0 rows (table total 169 rows, other anchors present) -> no registered benchmark case; report ref-vs-got numbers (oracle CSV stats, 8.65MB sha256, 199000 dup count, canonical digest) cannot be adjudicated by benchmark arbiter, unverifiable not failed",
+  "repro_cmd": "NOT EXECUTABLE: python artifacts/audit_runtime_m14503.py / audit_engine_probe_m14503.py / repro_upload_race.py / audit_sdk_live_m14503.py - scripts absent from repo and disk",
+  "external_anchor": "AUDIT-ASSET-12REPO",
+  "independent_spot_checks_2026_12_02": [
+    "P1 confirmed in current main: gate compares DB metadata sha256 only, no byte re-hash (tensordata/main.py:378 latest_quality.artifact_sha256 != artifact.sha256)",
+    "P2 confirmed: rights gate blocks only prohibited (tensordata/main.py:360)",
+    "P3 confirmed: no IntegrityError handler in upload path (grep IntegrityError tensordata/main.py = 0 hits)",
+    "P5 confirmed: SDK has no download method (grep download tensordata/client.py = 0 hits)",
+    "code evolved post-audit: hull_mesh profile added by m17253 (tensordata/quality/registry.py:53), tests 29->101; audit baseline was fe09270"
+  ],
+  "verdict": "L1: audit analysis is real and its code-level claims independently re-confirmed against current main; but acceptance triple broken - run_artifacts lost (gate-filtered from repo + worktree recycled), zero benchmark cases registered for anchor, repro_cmd not executable -> report's L4-style reproducibility claim not sustainable; persistent substance = verified audit document + 11 DB verdicts"
+}
