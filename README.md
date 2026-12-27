@@ -1,5 +1,7 @@
 # TensorData
 
+**Tensor Vision 2.0 alignment:** [Canonical ecosystem vision and boundaries](https://github.com/cxs503/TensorPlatform/blob/main/docs/architecture/TENSOR_ECOSYSTEM_AI_ERA_VISION.md). TensorData governs versioned observations, dataset/model assets, provenance, splits, rights and lifecycle references. Supporting new observation types does not waive schema, data quality, access or rights checks; model training and scientific acceptance remain with their respective owners.
+
 **AI-native data production, governance, and delivery infrastructure.**
 
 TensorData is the data-asset infrastructure for the Tensor ecosystem. It turns heterogeneous evidence and observations into governed, versioned, discoverable, and reusable data products for AI training, agents, scientific computing, and future world models.
